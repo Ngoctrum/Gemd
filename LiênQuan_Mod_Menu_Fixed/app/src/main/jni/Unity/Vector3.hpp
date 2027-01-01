@@ -169,6 +169,9 @@ struct Vector3
      * @param v: The input vector.
      * @return: A new vector.
      */
+	 
+	 inline Vector3 Normalize(); 
+	 
     static inline Vector3 Orthogonal(Vector3 v);
 
     /**
@@ -432,6 +435,14 @@ Vector3 Vector3::Normalized(Vector3 v)
     if (mag == 0)
         return Vector3::Zero();
     return v / mag;
+}
+
+Vector3 Vector3::Normalize() {
+    float mag = Magnitude(*this);
+    if (mag == 0)
+        return Vector3::Zero();
+    *this /= mag;
+    return *this;
 }
 
 Vector3 Vector3::Orthogonal(Vector3 v)
